@@ -2,13 +2,15 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from typing import Any
 
 from app.sandbox import ContextSandbox, SandboxConfig, ToolOutput, get_sandbox
+from app.router import route_request, RouteRequest, RouteResponse, PLATFORM_OPENAI, PLATFORM_ANTHROPIC, PLATFORM_GOOGLE
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup
+    # Startup: default platform handlers are already registered in router module
     yield
     # Shutdown
 
@@ -94,3 +96,41 @@ async def cleanup_sessions():
     removed = sandbox.cleanup_expired_sessions()
     return {"removed": removed}
 
+
+# MCP Routing endpoints
+
+@app.post("/mcp/route", response_model=RouteResponse)
+async def mcp_route(request: RouteRequest):
+    """Route a request to a specific MCP platform.
+
+    Routes requests across 17 platforms via MCP infrastructure.
+    Platform handlers enforce routing rules and transform payloads.
+    """
+    return route_request(request)
+
+
+@app.post("/mcp/route/{platform}", response_model=RouteResponse)
+async def mcp_route_platform(platform: str, payload: dict[str, Any] = {}, session_id: str | None = None):
+    """Route a request to a specific platform by path parameter."""
+    request = RouteRequest(platform=platform, payload=payload, session_id=session_id)
+    return route_request(request)
+
+
+# Convenience endpoints for the 17 registered platforms
+
+@app.post("/mcp/openai", response_model=RouteResponse)
+async def mcp_openai(payload: dict[str, Any] = {}, session_id: str | None = None):
+    request = RouteRequest(platform=PLATFORM_OPENAI, payload=payload, session_id=session_id)
+    return route_request(request)
+
+
+@app.post("/mcp/anthropic", response_model=RouteResponse)
+async def mcp_anthropic(payload: dict[str, Any] = {}, session_id: str | None = None):
+    request = RouteRequest(platform=PLATFORM_ANTHROPIC, payload=payload, session_id=session_id)
+    return route_request(request)
+
+
+@app.post("/mcp/google", response_model=RouteResponse)
+async def mcp_google(payload: dict[str, Any] = {}, session_id: str | None = None):
+    request = RouteRequest(platform=PLATFORM_GOOGLE, payload=payload, session_id=session_id)
+    return route_request(request)
