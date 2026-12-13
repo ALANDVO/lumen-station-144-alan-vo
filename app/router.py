@@ -25,6 +25,7 @@ PLATFORM_CODE = "code"
 PLATFORM_DATA = "data"
 PLATFORM_WEB = "web"
 PLATFORM_ANALYTICS = "analytics"
+PLATFORM_SILICONFLOW = "siliconflow"
 
 
 class RouteRequest(BaseModel):
@@ -209,3 +210,8 @@ def handle_web(request: RouteRequest) -> dict[str, Any] | None:
 @register_platform_handler(PLATFORM_ANALYTICS)
 def handle_analytics(request: RouteRequest) -> dict[str, Any] | None:
     return {"status": "analytics", "payload": request.payload}
+
+@register_platform_handler(PLATFORM_SILICONFLOW)
+def handle_siliconflow(request: RouteRequest) -> dict[str, Any] | None:
+    """Handle routing to SiliconFlow platform."""
+    return {"status": "routed_to_siliconflow", "payload": request.payload}

@@ -5,7 +5,7 @@ from pydantic import BaseModel
 from typing import Any
 
 from app.sandbox import ContextSandbox, SandboxConfig, ToolOutput, get_sandbox
-from app.router import route_request, RouteRequest, RouteResponse, PLATFORM_OPENAI, PLATFORM_ANTHROPIC, PLATFORM_GOOGLE
+from app.router import route_request, RouteRequest, RouteResponse, PLATFORM_OPENAI, PLATFORM_ANTHROPIC, PLATFORM_GOOGLE, PLATFORM_SILICONFLOW
 
 
 @asynccontextmanager
@@ -116,9 +116,8 @@ async def mcp_route_platform(platform: str, payload: dict[str, Any] = {}, sessio
     return route_request(request)
 
 
-# Convenience endpoints for the 17 registered platforms
 
-@app.post("/mcp/openai", response_model=RouteResponse)
+
 async def mcp_openai(payload: dict[str, Any] = {}, session_id: str | None = None):
     request = RouteRequest(platform=PLATFORM_OPENAI, payload=payload, session_id=session_id)
     return route_request(request)
@@ -133,4 +132,10 @@ async def mcp_anthropic(payload: dict[str, Any] = {}, session_id: str | None = N
 @app.post("/mcp/google", response_model=RouteResponse)
 async def mcp_google(payload: dict[str, Any] = {}, session_id: str | None = None):
     request = RouteRequest(platform=PLATFORM_GOOGLE, payload=payload, session_id=session_id)
+    return route_request(request)
+
+
+@app.post("/mcp/siliconflow", response_model=RouteResponse)
+async def mcp_siliconflow(payload: dict[str, Any] = {}, session_id: str | None = None):
+    request = RouteRequest(platform=PLATFORM_SILICONFLOW, payload=payload, session_id=session_id)
     return route_request(request)
