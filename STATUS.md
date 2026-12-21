@@ -2,11 +2,11 @@
 
 Work in progress; not a release-readiness or successful QA claim.
 
-Version: 1.8.0
+Version: 1.9.0
 
 ## Outstanding findings
 
-No completed independent review for this checkpoint.
+Repair this preserved checkpoint. Previous failure: GitHub PUT /repos/ALANDVO/lumen-station-144-alan-vo/pulls/8/merge: HTTP 500
 
 ## Next round
 
