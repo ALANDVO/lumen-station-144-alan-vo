@@ -35,7 +35,7 @@ Tests: `tests/test_sandbox.py`
 
 ### mcp-routing — MCP Platform Routing
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Routes requests across 17 platforms via MCP
