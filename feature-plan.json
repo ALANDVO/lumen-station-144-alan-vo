@@ -38,7 +38,7 @@
     {
       "id": "mcp-routing",
       "title": "MCP Platform Routing",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Routes requests across 17 platforms via MCP",
         "Hooks enforce routing rules"
